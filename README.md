@@ -1,3 +1,6 @@
+> [!WARNING]
+> This is the legacy branch of VoyagerOTAClient (5.x), kept read-only for reference. It works with the old VoyagerOTA backend only. For the current SDK, see the [`main`](https://github.com/mediocre9/VoyagerOTAClient/tree/main) branch.
+
 # VoyagerOTAClient
 [![License](https://img.shields.io/github/license/mediocre9/voyagerota-core?color=0891B2)](LICENSE)
 [![SDK](https://img.shields.io/github/v/release/mediocre9/VoyagerOTAClient?label=SDK%20Latest%20Release\&color=008000)](https://github.com/mediocre9/VoyagerOTAClient/releases/latest)
