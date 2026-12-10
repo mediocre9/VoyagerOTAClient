@@ -3,7 +3,7 @@ name: CI
 
 on:
   push:
-    branches: [main, development, unstable]
+    branches: [main, development, unstable, "ci/**"]
   pull_request:
   workflow_dispatch:
 
