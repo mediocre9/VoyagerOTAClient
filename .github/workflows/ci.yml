@@ -1,0 +1,88 @@
+# lint the library and build every example for the esp32 boards....
+name: CI
+
+on:
+  push:
+    branches: [main, development, unstable, "ci/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Library Manager lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # same rules the arduino library manager indexer checks a release against....
+      - uses: arduino/arduino-lint-action@v2
+        with:
+          project-type: library
+          library-manager: update
+          compliance: specification
+
+  compile:
+    name: Compile examples (${{ matrix.board.name }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      # the default 1.2 MB app slot is too small, OTA builds need the 1.9 MB minimal spiffs scheme....
+      matrix:
+        board:
+          - name: esp32
+            fqbn: esp32:esp32:esp32:PartitionScheme=min_spiffs
+          - name: esp32s3
+            fqbn: esp32:esp32:esp32s3:PartitionScheme=min_spiffs
+          - name: esp32c3
+            fqbn: esp32:esp32:esp32c3:PartitionScheme=min_spiffs
+    steps:
+      - uses: actions/checkout@v4
+
+      # VoyagerOTA builds with staging on, DeviceAuth with staging off and the boot guard,
+      # GithubOTA and CustomOTA in advanced mode, so every code path gets compiled....
+      - uses: arduino/compile-sketches@v1
+        with:
+          fqbn: ${{ matrix.board.fqbn }}
+          platforms: |
+            - name: esp32:esp32
+              source-url: https://espressif.github.io/arduino-esp32/package_esp32_index.json
+              version: 3.0.7
+          libraries: |
+            - source-path: ./
+            - name: ArduinoJson
+          sketch-paths: |
+            - examples
+          enable-deltas-report: true
+          enable-warnings-report: true
+          sketches-report-path: sketches-reports
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sketches-reports-${{ matrix.board.name }}
+          path: sketches-reports
+
+  size-deltas:
+    name: Flash and RAM change
+    needs: compile
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: sketches-reports-*
+          path: sketches-reports
+          merge-multiple: true
+
+      # comments on the pull request how much each example grew or shrank....
+      - uses: arduino/report-size-deltas@v1
+        with:
+          sketches-reports-source: sketches-reports
