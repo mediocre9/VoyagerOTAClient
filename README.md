@@ -127,6 +127,9 @@ Each model inherits:
 
 ## Requirements
 
+> [!IMPORTANT]
+> Use the **Minimal SPIFFS (1.9MB APP with OTA)** partition scheme from **Tools** > **Partition Scheme**.
+
 * ESP32 with the ESP32 Arduino core 3.x
 * C++17 or higher
 * [ArduinoJson](https://arduinojson.org/) version 7.0 or above
