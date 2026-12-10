@@ -133,6 +133,11 @@ Each model inherits:
 * [cpp-semver](http://github.com/z4kn4fein/cpp-semver) v0.4.0
 * [HTTPUpdate](https://github.com/espressif/arduino-esp32/tree/master/libraries/Update) v3.0.7
 
+## Legacy Version
+
+> [!NOTE]
+> The 5.x version of VoyagerOTAClient is available on the read-only [`legacy`](https://github.com/mediocre9/VoyagerOTAClient/tree/legacy) branch.
+
 ## License
 
 This project is licensed under the MIT License. See the [LICENSE](https://github.com/mediocre9/VoyagerOTAClient/blob/main/LICENSE) file for details.
