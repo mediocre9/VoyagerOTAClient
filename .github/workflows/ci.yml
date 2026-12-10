@@ -33,14 +33,15 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
+      # the default 1.2 MB app slot is too small, OTA builds need the 1.9 MB minimal spiffs scheme....
       matrix:
         board:
           - name: esp32
-            fqbn: esp32:esp32:esp32
+            fqbn: esp32:esp32:esp32:PartitionScheme=min_spiffs
           - name: esp32s3
-            fqbn: esp32:esp32:esp32s3
+            fqbn: esp32:esp32:esp32s3:PartitionScheme=min_spiffs
           - name: esp32c3
-            fqbn: esp32:esp32:esp32c3
+            fqbn: esp32:esp32:esp32c3:PartitionScheme=min_spiffs
     steps:
       - uses: actions/checkout@v4
 
